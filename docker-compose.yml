@@ -20,7 +20,7 @@ services:
 
   api:
     container_name: rezepte-api
-    build: .
+    build: ./backend
     restart: always
     ports:
       - "3000:3000"
@@ -32,6 +32,14 @@ services:
     environment:
       DB_HOST: db
       DB_PORT: 5432
+
+  frontend:
+    container_name: rezepte-frontend
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
 
 volumes:
   pgdata:
